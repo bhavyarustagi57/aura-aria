@@ -1,36 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aria · Aura Skincare</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="wrap"><div class="brand"><svg width="36" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 35Q4 34 2 13Q19 15 20 35Q21 15 38 13Q36 34 20 35ZM12 15Q13 9 20 3Q27 9 28 15M20 16V35"/></svg>Aura <small>SKINCARE</small></div><nav><button data-page="desk" class="active">Call studio</button><button data-page="history">History</button><button data-page="dashboard">Dashboard</button></nav><span class="badge"><i></i> Demo workspace</span></div></header>
-<main class="wrap">
-<section id="desk">
-<div class="heading"><h1>Call studio</h1><button id="samples" class="outline"><b data-icon="box"></b> Test orders</button></div>
-<div class="grid"><div class="left">
-<div class="hero card">
-<svg class="bg" viewBox="0 0 720 320" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c1dfcc"/><stop offset="1" stop-color="#4a9583"/></linearGradient>
-<g id="sprig" fill="url(#wash)"><path d="M0 316Q104 260 138 88M72 250Q90 196 53 146M103 202Q143 175 182 174" fill="none" stroke="#579581" stroke-width="1.5"/>
-<path d="M124 139Q109 81 163 42Q163 104 124 139M78 227Q26 205 18 118Q79 151 78 227M108 199Q151 135 215 164Q176 201 108 199M57 265Q-7 265 -22 204Q39 213 57 265M36 292Q103 233 166 259Q111 306 36 292"/></g></defs>
-<circle cx="360" cy="127" r="142" stroke="white" stroke-opacity=".48" fill="none"/><circle cx="360" cy="127" r="199" stroke="white" stroke-opacity=".38" fill="none"/>
-<use href="#sprig" transform="translate(-30 45) rotate(-10)" opacity=".45"/><use href="#sprig" transform="translate(760 -48) scale(-1.14 1.3)" opacity=".52"/>
-<use href="#sprig" transform="translate(645 140) rotate(35)" opacity=".35"/>
-</svg>
-<span class="status"><i></i><span id="status" role="status">Ready</span></span><span id="timer">00:00</span>
-<div class="orb"><div id="wave"></div></div><h2>Aria</h2><div class="sub">Aura Skincare voice assistant</div>
-<div class="buttons"><button id="start"><b data-icon="phone"></b> Start Call</button><button id="end" disabled><b data-icon="hang"></b> End Call</button></div>
-</div>
-<div id="error" role="alert" hidden></div>
-<div class="card transcript"><div class="row"><h3><b data-icon="chat"></b>Live transcript</h3><button class="link" id="toolBtn">Tools (0)</button></div>
-<div id="log" role="log"></div><div id="partial"></div>
-<form id="form"><input id="msg" maxlength="500" autocomplete="off" aria-label="Customer message" placeholder="Or type a message to Aria…"><button aria-label="Send message"><b data-icon="send"></b></button></form></div>
-<div id="result" hidden class="card"></div></div>
-<aside class="card"><div class="row"><h3><b data-icon="sliders"></b>Voice controls</h3><button class="link" id="reset">↺ &nbsp;Reset</button></div>
-<div id="controls"></div>
-<label for="instructions">Custom instructions</label>
-<textarea rows="3" id="instructions" maxlength="300" placeholder="e.g. Mention 10% off orders above ₹999"></textarea><div class="hint" id="hint"></div>
-<div class="foot"><i></i> Changes apply to the next reply</div>
-</aside></div>
-<p class="note">Use sample data only. Chrome may process speech online. Records stay in this browser.</p>
-</section>
-<section id="history" hidden><div class="heading"><h1>Call history</h1><button id="clear" class="outline">Clear history</button></div><div id="calls"></div></section>
-<section id="dashboard" hidden><div class="heading"><h1>Dashboard</h1><span>All saved calls</span></div><div id="metrics"></div></section>
-</main><dialog><div class="row"><h3 id="title"></h3><button id="close" aria-label="Close">✕</button></div><div id="body"></div></dialog>
-<script type="module" src="app.mjs"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aria · Aura Skincare</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg
+            width="36"
+            height="38"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path
+              d="M20 35Q4 34 2 13Q19 15 20 35Q21 15 38 13Q36 34 20 35ZM12 15Q13 9 20 3Q27 9 28 15M20 16V35"
+            /></svg
+          >Aura <small>SKINCARE</small>
+        </div>
+        <nav>
+          <button data-page="desk" class="active">Call studio</button
+          ><button data-page="history">History</button><button data-page="dashboard">Dashboard</button>
+        </nav>
+        <span class="badge"><i></i> Demo workspace</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="desk">
+        <div class="heading">
+          <h1>Call studio</h1>
+          <button id="samples" class="outline"><b data-icon="box"></b> Test orders</button>
+        </div>
+        <div class="grid">
+          <div class="left">
+            <div class="hero card">
+              <svg class="bg" viewBox="0 0 720 320" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#c1dfcc" />
+                    <stop offset="1" stop-color="#4a9583" />
+                  </linearGradient>
+                  <g id="sprig" fill="url(#wash)">
+                    <path
+                      d="M0 316Q104 260 138 88M72 250Q90 196 53 146M103 202Q143 175 182 174"
+                      fill="none"
+                      stroke="#579581"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M124 139Q109 81 163 42Q163 104 124 139M78 227Q26 205 18 118Q79 151 78 227M108 199Q151 135 215 164Q176 201 108 199M57 265Q-7 265 -22 204Q39 213 57 265M36 292Q103 233 166 259Q111 306 36 292"
+                    />
+                  </g>
+                </defs>
+                <circle cx="360" cy="127" r="142" stroke="white" stroke-opacity=".48" fill="none" />
+                <circle cx="360" cy="127" r="199" stroke="white" stroke-opacity=".38" fill="none" />
+                <use href="#sprig" transform="translate(-30 45) rotate(-10)" opacity=".45" />
+                <use href="#sprig" transform="translate(760 -48) scale(-1.14 1.3)" opacity=".52" />
+                <use href="#sprig" transform="translate(645 140) rotate(35)" opacity=".35" />
+              </svg>
+              <span class="status"><i></i><span id="status" role="status">Ready</span></span
+              ><span id="timer">00:00</span>
+              <div class="orb"><div id="wave"></div></div>
+              <h2>Aria</h2>
+              <div class="sub">Aura Skincare voice assistant</div>
+              <div class="buttons">
+                <button id="start"><b data-icon="phone"></b> Start Call</button
+                ><button id="end" disabled><b data-icon="hang"></b> End Call</button>
+              </div>
+            </div>
+            <div id="error" role="alert" hidden></div>
+            <div class="card transcript">
+              <div class="row">
+                <h3><b data-icon="chat"></b>Live transcript</h3>
+                <button class="link" id="toolBtn">Tools (0)</button>
+              </div>
+              <div id="log" role="log"></div>
+              <div id="partial"></div>
+              <form id="form">
+                <input
+                  id="msg"
+                  maxlength="500"
+                  autocomplete="off"
+                  aria-label="Customer message"
+                  placeholder="Or type a message to Aria…"
+                /><button aria-label="Send message"><b data-icon="send"></b></button>
+              </form>
+            </div>
+            <div id="result" hidden class="card"></div>
+          </div>
+          <aside class="card">
+            <div class="row">
+              <h3><b data-icon="sliders"></b>Voice controls</h3>
+              <button class="link" id="reset">↺ &nbsp;Reset</button>
+            </div>
+            <div id="controls"></div>
+            <label for="instructions">Custom instructions</label>
+            <textarea
+              rows="3"
+              id="instructions"
+              maxlength="300"
+              placeholder="e.g. Mention 10% off orders above ₹999"
+            ></textarea>
+            <div class="hint" id="hint"></div>
+            <div class="foot"><i></i> Changes apply to the next reply</div>
+          </aside>
+        </div>
+        <p class="note">
+          Use sample data only. Chrome may process speech online. Records stay in this browser.
+        </p>
+      </section>
+      <section id="history" hidden>
+        <div class="heading">
+          <h1>Call history</h1>
+          <button id="clear" class="outline">Clear history</button>
+        </div>
+        <div id="calls"></div>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="heading">
+          <h1>Dashboard</h1>
+          <span>All saved calls</span>
+        </div>
+        <div id="metrics"></div>
+      </section>
+    </main>
+    <dialog>
+      <div class="row">
+        <h3 id="title"></h3>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
