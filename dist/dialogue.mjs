@@ -83,7 +83,7 @@ export function reply(s,raw,orders,cfg){
  const shipping=/shipping|delivery (time|fee|charge|cost)|deliver(y)? take|ship kar|शिपिंग|कितने दिन/.test(t)
  const cod=/\bcod\b|cash on delivery|pay.*(door|cash|upi)|कैश|सीओडी|यूपीआई/.test(t)
  const personal=!!(explicit||s.awaiting||pending||id&&!shipping&&!cod||/my |mera|mere|मेरा|मेरे|this order|cancel it|इसे/.test(t))
- if((personal||damage||human)&&!cod&&!shipping&&(id||explicit&&parts.length&&!pin)){
+ if((personal||damage||human||order&&track)&&!cod&&!shipping&&(id||explicit&&parts.length&&!pin||order&&parts.length)){
   s.id=id?'ORD-'+id:null
   s.verified=null
   order=null
